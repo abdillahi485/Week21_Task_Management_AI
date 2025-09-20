@@ -6,8 +6,8 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider = "sqlite"
+  url      = "file:./dev.db"
 }
 
 model User {
@@ -26,8 +26,8 @@ model Task {
   id          String    @id @default(cuid())
   title       String
   description String
-  status      TaskStatus
-  priority    Priority
+  status      String    @default("pending") // pending, in_progress, completed, cancelled
+  priority    String    @default("medium")  // low, medium, high, urgent
   dueDate     DateTime?
   assignedTo  String?
   createdAt   DateTime  @default(now())
@@ -51,17 +51,3 @@ model Subtask {
 
   @@map("subtasks")
 }
-
-enum TaskStatus {
-  pending
-  in_progress
-  completed
-  cancelled
-}
-
-enum Priority {
-  low
-  medium
-  high
-  urgent
-} 
